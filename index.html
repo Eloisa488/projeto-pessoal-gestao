@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Notas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="topo">
+    <h1>Registro de Notas</h1>
+
+    <div class="serie-box">
+      <label><strong>Série:</strong></label>
+      <select id="serie" onchange="carregarTurma()">
+        <option value="3DS">3 DS</option>
+        <option value="3ADM">3 ADM</option>
+        <option value="3FIN">3 FIN</option>
+        <option value="3REDES">3 REDES</option>
+      </select>
+    </div>
+  </div>
+
+  <button onclick="adicionarAluno()">+ Adicionar Aluno</button>
+  <button onclick="enviarDados()">Enviar</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Aluno</th>
+        <th>Nota 1</th>
+        <th>Nota 2</th>
+        <th>Média</th>
+      </tr>
+    </thead>
+    <tbody id="tabela"></tbody>
+  </table>
+
+</div>
+
+<script>
+const turmas = {
+  "3DS": [
+    "ANA BEATRIZ","ANA HELOISA","ANNA BEATRYZ","ANTONIA SORAIA",
+    "ANTONIO ALISSON","ANTONIO HELDER","BERCKSON THIERRY","CAIO BRENO",
+    "CARLOS EDUARDO","EMILI SOPHIA","EVELIN MARIA","FELIPE FREITAS",
+    "FRANCISCO DAVI","FRANCISCO TIAGO","GUSTAVO SILVA","GUSTAVO TEIXEIRA",
+    "JOAO GUILHERME","JOAO HENRIQUE","JOSE ENZO","LIVIA MARIA",
+    "MARIA ELOISA","MARIA LAURIENE","RIQUELME LADISLAU","RODOLFO DOS SANTOS",
+    "ROSIELE FERREIRA","THIAGO BOTELHO","VIVIAN MARIA","YASMIN SILVA"
+  ],
+  "3ADM": [],
+  "3FIN": [],
+  "3REDES": []
+};
+
+
+function adicionarAluno(nome = "") {
+  let tabela = document.getElementById("tabela");
+
+  let linha = `
+    <tr>
+      <td><input type="text" value="${nome}" ${nome ? "readonly" : ""}></td>
+      <td><input type="number" onchange="calcularMedia(this)"></td>
+      <td><input type="number" onchange="calcularMedia(this)"></td>
+      <td class="media">0.00</td>
+    </tr>
+  `;
+
+  tabela.insertAdjacentHTML("beforeend", linha);
+}
+
+function calcularMedia(el) {
+  let linha = el.parentElement.parentElement;
+  let notas = linha.querySelectorAll("input[type='number']");
+
+  let n1 = parseFloat(notas[0].value) || 0;
+  let n2 = parseFloat(notas[1].value) || 0;
+
+  linha.querySelector(".media").innerText = ((n1 + n2) / 2).toFixed(2);
+}
+
+
+function carregarTurma() {
+  let tabela = document.getElementById("tabela");
+  tabela.innerHTML = "";
+
+  let serie = document.getElementById("serie").value;
+  let alunos = turmas[serie];
+
+  alunos.forEach(nome => adicionarAluno(nome));
+}
+
+function enviarDados() {
+  let serie = document.getElementById("sistema").value;
+  alert("Notas enviadas para: " + sistema);
+}
+
+document.addEventListener("DOMContentLoaded", carregarTurma);
+</script>
+
+</body>
+</html>
